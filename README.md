@@ -112,9 +112,11 @@ Each is converted to basis points of the **paper notional** `Q · D`. One shared
 ```python
 from slipcheck import Fill, analyze, summarize
 
-orders = analyze([
-    Fill("o1", "BTCUSDT", "buy", qty=0.5, price=64_120.0, arrival_price=64_100.0, fee=12.8),
-])
+orders = analyze(
+    [
+        Fill("o1", "BTCUSDT", "buy", qty=0.5, price=64_120.0, arrival_price=64_100.0, fee=12.8),
+    ]
+)
 print(round(orders[0].shortfall_bps, 2), round(summarize(orders).impact_bps, 2))
 ```
 
